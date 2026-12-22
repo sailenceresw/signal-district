@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import type { LoadoutState, SkinId, WeaponId } from "../game/types";
-import { attachWeaponParts } from "./attachments";
+import { applyStudioFinish, attachWeaponParts } from "./attachments";
 import {
   createDrone,
   createOperator,
@@ -193,7 +193,7 @@ export class AssetRegistry {
     }
   }
 
-  tagger(skin: SkinId, weaponId: string, loadout?: LoadoutState): TaggerView {
+  tagger(skin: SkinId, weaponId: string, loadout?: LoadoutState, studio = false): TaggerView {
     const gltf = this.weapons.get(weaponId) ?? null;
     if (!gltf) {
       const fallback = createTagger(this.mats, skin, weaponId, loadout);
@@ -201,10 +201,10 @@ export class AssetRegistry {
       fallback.root.userData.real = false;
       return fallback;
     }
-    return this.realWeapon(gltf, weaponId, loadout);
+    return this.realWeapon(gltf, weaponId, loadout, studio);
   }
 
-  private realWeapon(gltf: GLTF, weaponId: string, loadout?: LoadoutState): TaggerView {
+  private realWeapon(gltf: GLTF, weaponId: string, loadout?: LoadoutState, studio = false): TaggerView {
     const root = new THREE.Group();
     root.name = `weapon-${weaponId}`;
     root.userData.forward = "z+";
@@ -231,7 +231,10 @@ export class AssetRegistry {
     );
     flash.position.copy(muzzle.position);
     root.add(muzzle, optic, heatBar, flash);
-    attachWeaponParts(root, box, loadout);
+    if (studio) {
+      applyStudioFinish(model, loadout);
+      attachWeaponParts(root, model, box, loadout);
+    }
     root.userData.length = length;
     return { root, muzzle, optic, heatBar, flash };
   }

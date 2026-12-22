@@ -2254,7 +2254,8 @@ export class SignalEngine {
     }
     if (!open) return;
     if (this.showcase) this.showcase.group.visible = false;
-    this.gunsmithTagger = this.assets.tagger(this.loadout.skin, this.loadout.weapon, this.loadout);
+    this.isolateGunsmithStudio();
+    this.gunsmithTagger = this.assets.tagger(this.loadout.skin, this.loadout.weapon, this.loadout, true);
     const real = this.gunsmithTagger.root.userData.forward === "z+";
     this.gunsmithTagger.root.position.set(-1.35, real ? 0.16 : 0.12, 0);
     this.gunsmithTagger.root.rotation.set(0.06, real ? 1.18 : 1.12, 0.04);
@@ -2272,6 +2273,20 @@ export class SignalEngine {
     this.lighting.rim.intensity = 1.25;
     this.lighting.fill.intensity = 0.55;
     this.lighting.ambient.intensity = 0.22;
+  }
+
+  private isolateGunsmithStudio(): void {
+    this.district.group.visible = false;
+    this.arProps.visible = false;
+    if (this.showcase) this.showcase.group.visible = false;
+    if (this.shadowCatcher) this.shadowCatcher.visible = false;
+    for (const crate of this.crates) crate.mesh.visible = false;
+    for (const node of this.nodes) node.view.root.visible = false;
+    for (const child of this.scene.children) {
+      if (child.name.startsWith("prop-") || child.name.includes("crate") || child.name.includes("supply")) {
+        child.visible = false;
+      }
+    }
   }
 
   private refreshLoadedWeapons(): void {

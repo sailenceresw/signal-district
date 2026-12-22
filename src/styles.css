@@ -1448,31 +1448,35 @@ meter {
     right: auto;
     bottom: 10px;
     transform: translateX(-50%);
-    width: min(760px, calc(100vw - 28px));
+    width: min(920px, calc(100vw - 24px));
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 6px 10px;
+    gap: 12px;
+    padding: 6px 12px;
     grid-template-columns: none;
   }
 
   .hud-bottom .bars {
     display: flex;
-    gap: 8px;
+    gap: 12px;
     align-items: center;
     min-width: 0;
+    white-space: nowrap;
   }
 
   .hud-bottom .bars label {
-    grid-template-columns: auto 72px;
+    display: flex;
+    grid-template-columns: none;
+    align-items: center;
     font-size: 11px;
-    gap: 4px;
+    gap: 6px;
+    white-space: nowrap;
   }
 
   .hud-bottom .weapon-hud {
     display: flex;
     align-items: baseline;
-    gap: 6px;
+    gap: 12px;
     margin: 0;
     white-space: nowrap;
     font-size: 12px;
@@ -1495,6 +1499,8 @@ meter {
   .hud-bottom .nodes {
     margin: 0;
     font-size: 11px;
+    white-space: nowrap;
+    flex-wrap: nowrap;
   }
 
   .gunsmith-modal .modal-card {
