@@ -1,0 +1,556 @@
+{
+  "name": "Signal District v3.2 asset bundle",
+  "generated": "2026-12-22",
+  "conventions": {
+    "units": "metres",
+    "up_axis": "+Y (glTF)",
+    "weapon_forward": "+Z (muzzle direction, verified in side renders)",
+    "weapon_origin": "bounding-box centre",
+    "prop_origin": "centred in X/Z, base at Y=0 (grounded)",
+    "portraits": "transparent background PNG + WebP (q=88)"
+  },
+  "weapons": [
+    {
+      "path": "weapons/01_ak47.glb",
+      "source": "assets-realistic/weapons/01_assault_rifle_oga_highpoly_ak47_CC0.glb",
+      "source_credit": "High-Poly AK-47, Lamoot (OpenGameArt) https://opengameart.org/content/high-poly-ak-47",
+      "license": "CC0",
+      "attribution": "Not required (CC0)",
+      "bytes": 713540,
+      "tris": 23499,
+      "materials": 2,
+      "dimensions_m": {
+        "width_x": 0.071,
+        "height_y": 0.261,
+        "length_z": 0.88
+      },
+      "bbox_min": [
+        -0.0353,
+        -0.1303,
+        -0.44
+      ],
+      "bbox_max": [
+        0.0353,
+        0.1303,
+        0.44
+      ],
+      "forward_axis": "+Z",
+      "recommended_game_slot": "Slot 1 - Assault Rifle / Pulse AR",
+      "notes": "walnut wood + gunmetal materials applied"
+    },
+    {
+      "path": "weapons/02_sten_smg.glb",
+      "source": "assets-realistic/weapons/02_smg_oga_sten_CC0.glb",
+      "source_credit": "STEN SMG, ege (OpenGameArt) https://opengameart.org/content/sten-smg",
+      "license": "CC0",
+      "attribution": "Not required (CC0)",
+      "bytes": 323344,
+      "tris": 5277,
+      "materials": 2,
+      "dimensions_m": {
+        "width_x": 0.1,
+        "height_y": 0.186,
+        "length_z": 0.76
+      },
+      "bbox_min": [
+        -0.0499,
+        -0.0932,
+        -0.38
+      ],
+      "bbox_max": [
+        0.0499,
+        0.0932,
+        0.38
+      ],
+      "forward_axis": "+Z",
+      "recommended_game_slot": "Slot 2 - SMG / PDW",
+      "notes": "parkerized steel materials applied; duplicate geometry removed"
+    },
+    {
+      "path": "weapons/03_m4_carbine.glb",
+      "source": "assets-realistic/weapons/03_alt_tactical_carbine_pp_KristianM_M4_CCBY.glb",
+      "source_credit": "M4, Kristian M (Poly Pizza) https://poly.pizza/m/9c_2lPvKB8u",
+      "license": "CC-BY 3.0",
+      "attribution": "\"M4\" by Kristian M (https://poly.pizza/m/9c_2lPvKB8u), licensed CC-BY 3.0; modified (materials added, re-oriented, rescaled)",
+      "bytes": 721456,
+      "tris": 19085,
+      "materials": 2,
+      "dimensions_m": {
+        "width_x": 0.065,
+        "height_y": 0.306,
+        "length_z": 0.84
+      },
+      "bbox_min": [
+        -0.0327,
+        -0.153,
+        -0.42
+      ],
+      "bbox_max": [
+        0.0327,
+        0.153,
+        0.42
+      ],
+      "forward_axis": "+Z",
+      "recommended_game_slot": "Slot 3 - Tactical Carbine",
+      "notes": "gunmetal + polymer materials applied"
+    },
+    {
+      "path": "weapons/04_shotgun.glb",
+      "source": "assets-realistic/weapons/04_shotgun_oga_semiauto_shotgun_CC0.glb",
+      "source_credit": "Semi-Auto Shotgun with Magazine, crookedmouth (OpenGameArt) https://opengameart.org/content/semi-auto-shotgun-with-magazine",
+      "license": "CC0 (dual-licensed CC0 / CC-BY-SA 3.0; used under CC0)",
+      "attribution": "Not required under CC0",
+      "bytes": 325520,
+      "tris": 6740,
+      "materials": 2,
+      "dimensions_m": {
+        "width_x": 0.066,
+        "height_y": 0.262,
+        "length_z": 0.95
+      },
+      "bbox_min": [
+        -0.0328,
+        -0.1312,
+        -0.475
+      ],
+      "bbox_max": [
+        0.0328,
+        0.1312,
+        0.475
+      ],
+      "forward_axis": "+Z",
+      "recommended_game_slot": "Slot 4 - Shotgun",
+      "notes": "original base texture kept"
+    },
+    {
+      "path": "weapons/05_scar_h.glb",
+      "source": "assets-realistic/weapons/05_alt_dmr_pp_KristianM_ScarH_CCBY.glb",
+      "source_credit": "Scar-H, Kristian M (Poly Pizza) https://poly.pizza/m/9A4jh0k82NZ",
+      "license": "CC-BY 3.0",
+      "attribution": "\"Scar-H\" by Kristian M (https://poly.pizza/m/9A4jh0k82NZ), licensed CC-BY 3.0; modified (materials added, re-oriented, rescaled)",
+      "bytes": 803184,
+      "tris": 24427,
+      "materials": 2,
+      "dimensions_m": {
+        "width_x": 0.048,
+        "height_y": 0.245,
+        "length_z": 0.9
+      },
+      "bbox_min": [
+        -0.0242,
+        -0.1227,
+        -0.45
+      ],
+      "bbox_max": [
+        0.0242,
+        0.1227,
+        0.45
+      ],
+      "forward_axis": "+Z",
+      "recommended_game_slot": "Slot 5 - DMR / Semi-Auto Rifle",
+      "notes": "gunmetal + polymer materials applied"
+    },
+    {
+      "path": "weapons/06_sniper_bolt.glb",
+      "source": "assets-realistic/weapons/06_bolt_sniper_polyhaven_bolt_action_rifle_7_62_CC0.glb",
+      "source_credit": "Bolt Action Rifle 7.62, Mateusz Sadek (Poly Haven) https://polyhaven.com/a/bolt_action_rifle_7_62",
+      "license": "CC0",
+      "attribution": "Not required (CC0)",
+      "bytes": 1851060,
+      "tris": 19365,
+      "materials": 3,
+      "dimensions_m": {
+        "width_x": 0.06,
+        "height_y": 0.183,
+        "length_z": 1.1
+      },
+      "bbox_min": [
+        -0.0298,
+        -0.0914,
+        -0.55
+      ],
+      "bbox_max": [
+        0.0298,
+        0.0914,
+        0.55
+      ],
+      "forward_axis": "+Z",
+      "recommended_game_slot": "Slot 6 - Bolt-Action Sniper",
+      "notes": "photoreal PBR kept"
+    },
+    {
+      "path": "weapons/07_heavy_flamethrower.glb",
+      "source": "assets-realistic/weapons/07_heavy_oga_flamethrower_CC0.glb",
+      "source_credit": "Flamethrower PBR, Lucian (OpenGameArt) https://opengameart.org/content/flamethrower-pbrunity-cc0",
+      "license": "CC0",
+      "attribution": "Not required (CC0)",
+      "bytes": 778100,
+      "tris": 4228,
+      "materials": 1,
+      "dimensions_m": {
+        "width_x": 0.119,
+        "height_y": 0.36,
+        "length_z": 1.15
+      },
+      "bbox_min": [
+        -0.0595,
+        -0.1799,
+        -0.575
+      ],
+      "bbox_max": [
+        0.0595,
+        0.1799,
+        0.575
+      ],
+      "forward_axis": "+Z",
+      "recommended_game_slot": "Slot 7 - LMG / Heavy (placeholder; no free LMG sourced yet)",
+      "notes": "textures downscaled"
+    },
+    {
+      "path": "weapons/08_service_pistol.glb",
+      "source": "assets-realistic/weapons/08_sidearm_polyhaven_service_pistol_CC0.glb",
+      "source_credit": "Service Pistol, Mateusz Sadek (Poly Haven) https://polyhaven.com/a/service_pistol",
+      "license": "CC0",
+      "attribution": "Not required (CC0)",
+      "bytes": 786592,
+      "tris": 7556,
+      "materials": 1,
+      "dimensions_m": {
+        "width_x": 0.032,
+        "height_y": 0.128,
+        "length_z": 0.22
+      },
+      "bbox_min": [
+        -0.0158,
+        -0.0642,
+        -0.11
+      ],
+      "bbox_max": [
+        0.0158,
+        0.0642,
+        0.11
+      ],
+      "forward_axis": "+Z",
+      "recommended_game_slot": "Slot 8 - Tactical Pistol / Sidearm",
+      "notes": "split to single pistol (pistol_a + slide/trigger/hammer)"
+    }
+  ],
+  "props": [
+    {
+      "path": "props/prop_ammo_box.glb",
+      "source": "assets-realistic/ammo-and-gear/polyhaven_ammo_box_CC0.glb",
+      "source_credit": "Ammo Box, DanKit (Poly Haven) https://polyhaven.com/a/ammo_box",
+      "license": "CC0",
+      "attribution": "Not required (CC0)",
+      "bytes": 364272,
+      "tris": 4382,
+      "materials": 1,
+      "dimensions_m": {
+        "width_x": 0.087,
+        "height_y": 0.177,
+        "depth_z": 0.258
+      },
+      "bbox_min": [
+        -0.0433,
+        0.0,
+        -0.1289
+      ],
+      "bbox_max": [
+        0.0433,
+        0.1775,
+        0.1289
+      ],
+      "grounded": true,
+      "recommended_game_slot": "Ammo pickup"
+    },
+    {
+      "path": "props/prop_medkit.glb",
+      "source": "assets-realistic/ammo-and-gear/polyhaven_medical_box_CC0.glb",
+      "source_credit": "Medical Box, Ulan Cabanilla (Poly Haven) https://polyhaven.com/a/medical_box",
+      "license": "CC0",
+      "attribution": "Not required (CC0)",
+      "bytes": 496528,
+      "tris": 3718,
+      "materials": 1,
+      "dimensions_m": {
+        "width_x": 0.525,
+        "height_y": 0.098,
+        "depth_z": 0.35
+      },
+      "bbox_min": [
+        -0.2627,
+        0.0,
+        -0.1751
+      ],
+      "bbox_max": [
+        0.2627,
+        0.0975,
+        0.1751
+      ],
+      "grounded": true,
+      "recommended_game_slot": "Medkit / health pickup"
+    },
+    {
+      "path": "props/prop_military_crate.glb",
+      "source": "assets-realistic/ammo-and-gear/polyhaven_old_military_crate_CC0.glb",
+      "source_credit": "Old Military Crate, Jack Mavar (Poly Haven) https://polyhaven.com/a/old_military_crate",
+      "license": "CC0",
+      "attribution": "Not required (CC0)",
+      "bytes": 658224,
+      "tris": 8670,
+      "materials": 1,
+      "dimensions_m": {
+        "width_x": 0.805,
+        "height_y": 0.301,
+        "depth_z": 0.467
+      },
+      "bbox_min": [
+        -0.4023,
+        0.0,
+        -0.2334
+      ],
+      "bbox_max": [
+        0.4023,
+        0.3009,
+        0.2334
+      ],
+      "grounded": true,
+      "recommended_game_slot": "Military supply crate / cover",
+      "notes": "Rebuilt from source without apply_all(): closed _a variant (body, lid, latch, loop) with original local transforms baked via matrix_world; draped cloth_a omitted. Lid and latches sit flush. 0.805 x 0.467 x 0.301 m."
+    },
+    {
+      "path": "props/prop_supply_drop_crate.glb",
+      "source": "assets-realistic/ammo-and-gear/polyhaven_wooden_military_crate_CC0.glb",
+      "source_credit": "Wooden Military Crate, Prabhjinder Singh (Poly Haven) https://polyhaven.com/a/wooden_military_crate",
+      "license": "CC0",
+      "attribution": "Not required (CC0)",
+      "bytes": 1128388,
+      "tris": 22986,
+      "materials": 1,
+      "dimensions_m": {
+        "width_x": 1.242,
+        "height_y": 0.465,
+        "depth_z": 0.52
+      },
+      "bbox_min": [
+        -0.621,
+        0.0,
+        -0.2599
+      ],
+      "bbox_max": [
+        0.621,
+        0.4648,
+        0.2599
+      ],
+      "grounded": true,
+      "recommended_game_slot": "Supply drop crate"
+    },
+    {
+      "path": "props/prop_metal_crate.glb",
+      "source": "assets-realistic/ammo-and-gear/grab3d_metal-crate_CC0.glb",
+      "source_credit": "Metal Crate, Grab3D https://grab3d.com/models/props/metal-crate/",
+      "license": "CC0",
+      "attribution": "Not required (CC0). Grab3D discloses AI-assisted origin.",
+      "bytes": 802504,
+      "tris": 10440,
+      "materials": 2,
+      "dimensions_m": {
+        "width_x": 1.387,
+        "height_y": 0.798,
+        "depth_z": 0.897
+      },
+      "bbox_min": [
+        -0.6936,
+        0.0,
+        -0.4486
+      ],
+      "bbox_max": [
+        0.6936,
+        0.798,
+        0.4486
+      ],
+      "grounded": true,
+      "recommended_game_slot": "Metal ammo crate / cover"
+    },
+    {
+      "path": "props/prop_stick_grenade.glb",
+      "source": "assets-realistic/ammo-and-gear/polyhaven_stick_grenade_CC0.glb",
+      "source_credit": "Stick Grenade, singaii (Poly Haven) https://polyhaven.com/a/stick_grenade",
+      "license": "CC0",
+      "attribution": "Not required (CC0)",
+      "bytes": 447004,
+      "tris": 4612,
+      "materials": 1,
+      "dimensions_m": {
+        "width_x": 0.081,
+        "height_y": 0.379,
+        "depth_z": 0.081
+      },
+      "bbox_min": [
+        -0.0407,
+        0.0,
+        -0.0407
+      ],
+      "bbox_max": [
+        0.0407,
+        0.3794,
+        0.0407
+      ],
+      "grounded": true,
+      "recommended_game_slot": "Grenade pickup / throwable"
+    },
+    {
+      "path": "props/prop_loose_ammo.glb",
+      "source": "assets-realistic/ammo-and-gear/pp_Pichuliru_loose_ammo_CC0.glb",
+      "source_credit": "Loose Ammo, Pichuliru (Poly Pizza) https://poly.pizza/m/sWyJu6XMpY",
+      "license": "CC0",
+      "attribution": "Not required (CC0)",
+      "bytes": 252616,
+      "tris": 3336,
+      "materials": 1,
+      "dimensions_m": {
+        "width_x": 0.055,
+        "height_y": 0.147,
+        "depth_z": 0.133
+      },
+      "bbox_min": [
+        -0.0274,
+        0.0,
+        -0.0665
+      ],
+      "bbox_max": [
+        0.0274,
+        0.147,
+        0.0665
+      ],
+      "grounded": true,
+      "recommended_game_slot": "Loose ammo pickup"
+    },
+    {
+      "path": "props/prop_gun_case.glb",
+      "source": "assets-realistic/ammo-and-gear/pp_J-Toastie_gun_case_CCBY.glb",
+      "source_credit": "Gun Case Weapons, J-Toastie (Poly Pizza) https://poly.pizza/m/7IdoSE4MKw",
+      "license": "CC-BY 3.0",
+      "attribution": "\"Gun Case Weapons\" by J-Toastie (https://poly.pizza/m/7IdoSE4MKw), licensed CC-BY 3.0; modified (materials added, rescaled)",
+      "bytes": 711448,
+      "tris": 10347,
+      "materials": 3,
+      "dimensions_m": {
+        "width_x": 0.394,
+        "height_y": 0.447,
+        "depth_z": 1.05
+      },
+      "bbox_min": [
+        -0.1972,
+        0.0,
+        -0.525
+      ],
+      "bbox_max": [
+        0.1972,
+        0.4469,
+        0.525
+      ],
+      "grounded": true,
+      "recommended_game_slot": "Weapon cache / gun case"
+    }
+  ],
+  "portraits": [
+    {
+      "path_png": "portraits/portrait_male_soldier.png",
+      "path_webp": "portraits/portrait_male_soldier.webp",
+      "source": "assets-realistic/characters/grab3d_soldier_male_rigged_CC0.glb",
+      "source_credit": "Soldier (rigged), Grab3D https://grab3d.com/models/characters/soldier/",
+      "license": "CC0",
+      "attribution": "Not required (CC0). Grab3D discloses AI-assisted (Meshy) origin.",
+      "bytes_png": 889290,
+      "bytes_webp": 67440,
+      "pixels": [
+        768,
+        960
+      ],
+      "transparent": true,
+      "pose": "armature rest pose",
+      "render": "Blender 4.5.4 Cycles, 24 samples + denoiser, cyan RELAY rim #4ce8ff, warm key, soft fill",
+      "recommended_game_slot": "Portrait - male soldier (3/4 bust)"
+    },
+    {
+      "path_png": "portraits/menu_male_soldier.png",
+      "path_webp": "portraits/menu_male_soldier.webp",
+      "source": "assets-realistic/characters/grab3d_soldier_male_rigged_CC0.glb",
+      "source_credit": "Soldier (rigged), Grab3D https://grab3d.com/models/characters/soldier/",
+      "license": "CC0",
+      "attribution": "Not required (CC0). Grab3D discloses AI-assisted (Meshy) origin.",
+      "bytes_png": 728066,
+      "bytes_webp": 55836,
+      "pixels": [
+        768,
+        1024
+      ],
+      "transparent": true,
+      "pose": "armature rest pose",
+      "render": "Blender 4.5.4 Cycles, 24 samples + denoiser, cyan RELAY rim #4ce8ff, warm key, soft fill",
+      "recommended_game_slot": "Menu - male soldier (full body)"
+    },
+    {
+      "path_png": "portraits/portrait_female_soldier.png",
+      "path_webp": "portraits/portrait_female_soldier.webp",
+      "source": "assets-realistic/characters/grab3d_soldier_female_rigged_CC0.glb",
+      "source_credit": "Female Soldier (rigged), Grab3D https://grab3d.com/models/characters/female-soldier/",
+      "license": "CC0",
+      "attribution": "Not required (CC0). Grab3D discloses AI-assisted (Meshy) origin.",
+      "bytes_png": 809227,
+      "bytes_webp": 54778,
+      "pixels": [
+        768,
+        960
+      ],
+      "transparent": true,
+      "pose": "armature rest pose",
+      "render": "Blender 4.5.4 Cycles, 24 samples + denoiser, cyan RELAY rim #4ce8ff, warm key, soft fill",
+      "recommended_game_slot": "Portrait - female soldier (3/4 bust)"
+    },
+    {
+      "path_png": "portraits/menu_female_soldier.png",
+      "path_webp": "portraits/menu_female_soldier.webp",
+      "source": "assets-realistic/characters/grab3d_soldier_female_rigged_CC0.glb",
+      "source_credit": "Female Soldier (rigged), Grab3D https://grab3d.com/models/characters/female-soldier/",
+      "license": "CC0",
+      "attribution": "Not required (CC0). Grab3D discloses AI-assisted (Meshy) origin.",
+      "bytes_png": 649426,
+      "bytes_webp": 43888,
+      "pixels": [
+        768,
+        1024
+      ],
+      "transparent": true,
+      "pose": "armature rest pose",
+      "render": "Blender 4.5.4 Cycles, 24 samples + denoiser, cyan RELAY rim #4ce8ff, warm key, soft fill",
+      "recommended_game_slot": "Menu - female soldier (full body)"
+    },
+    {
+      "path_png": "portraits/portrait_scifi_operator.png",
+      "path_webp": "portraits/portrait_scifi_operator.webp",
+      "source": "assets-realistic/characters/grab3d_scifi_soldier_rigged_CC0.glb",
+      "source_credit": "Sci-Fi Soldier (rigged), Grab3D https://grab3d.com/models/characters/sci-fi-soldier/",
+      "license": "CC0",
+      "attribution": "Not required (CC0). Grab3D discloses AI-assisted (Meshy) origin.",
+      "bytes_png": 721375,
+      "bytes_webp": 44700,
+      "pixels": [
+        768,
+        960
+      ],
+      "transparent": true,
+      "pose": "armature rest pose",
+      "render": "Blender 4.5.4 Cycles, 24 samples + denoiser, cyan RELAY rim #4ce8ff, warm key, soft fill",
+      "recommended_game_slot": "Portrait - sci-fi operator (3/4 bust)"
+    }
+  ],
+  "totals": {
+    "glb_files": 16,
+    "portrait_images": 10,
+    "glb_bytes": 11163780,
+    "portrait_bytes": 4064026,
+    "bundle_bytes_assets": 15227806
+  }
+}

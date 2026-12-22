@@ -1,0 +1,3 @@
+Replace this file with public/validation-key.txt after Pi Developers returns a validation_key.
+The deployed body must be exactly that key, plain text, with no extra markup.
+Do not commit a real validation key.

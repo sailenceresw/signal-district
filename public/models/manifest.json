@@ -1,0 +1,25 @@
+{
+  "characters": {
+    "ally": "/models/operator_ally.glb",
+    "rival": "/models/operator_rival.glb",
+    "commander": "/models/operator_commander.glb",
+    "female": "/models/operator_female_ally.glb"
+  },
+  "weapons": {
+    "viper": "/models/viper_mk1.glb",
+    "spectre": null,
+    "atlas": null,
+    "kestrel": null,
+    "ghost": null,
+    "longbow": null,
+    "titan": null,
+    "kobra": null
+  },
+  "props": {
+    "ammoCrate": "/models/field_supply_crate.glb",
+    "supplyDrop": "/models/field_supply_crate.glb",
+    "medkit": null,
+    "armorPlate": null,
+    "relayNode": "/models/street_relay_node.glb"
+  }
+}
