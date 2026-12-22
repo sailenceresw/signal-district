@@ -189,6 +189,7 @@ export interface HudSnapshot {
   hitMarker: boolean;
   lowArmor: boolean;
   prompt: string;
+  toast: string;
   founderPass: boolean;
   piUser: string;
   demoMode: boolean;
@@ -440,6 +441,10 @@ export const DEFAULT_LOADOUT: LoadoutState = {
   founderPass: false,
   ownedSkins: ["field-grey"],
 };
+
+export function isSidearmWeapon(id: WeaponId): boolean {
+  return WEAPONS[id]?.slot === "sidearm";
+}
 
 export function attachmentById(id: string): AttachmentDef {
   const found = ATTACHMENTS.find((item) => item.id === id);

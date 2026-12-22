@@ -79,6 +79,7 @@ const EMPTY_HUD: HudSnapshot = {
   hitMarker: false,
   lowArmor: false,
   prompt: "",
+  toast: "",
   founderPass: false,
   piUser: "Guest Operator",
   demoMode: true,
@@ -240,6 +241,7 @@ export function App() {
     screen === "map" ? "map-open" : "",
     hud.cameraLive ? "camera-live" : "",
     hud.practicePreview ? "practice-preview" : "",
+    hud.playing ? "playing" : "",
   ]
     .filter(Boolean)
     .join(" ");

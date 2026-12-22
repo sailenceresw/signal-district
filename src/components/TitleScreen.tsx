@@ -32,6 +32,20 @@ export function TitleScreen({ hud, onStart, onScreen, onSquads, onStory, onCredi
         <p className="dispatch" data-testid="title-dispatch">
           June's Dispatch · {dailyContract()} · Streak {story.streak}
         </p>
+        <div className="title-hero-mobile" data-testid="title-hero-mobile">
+          <img
+            src={hero === "male" ? PORTRAITS.menuMale : PORTRAITS.menuFemale}
+            alt={hero === "male" ? "Male field operator" : "Female field operator"}
+          />
+          <div className="hero-switch">
+            <button type="button" className={hero === "male" ? "active" : ""} data-testid="hero-male-mobile" onClick={() => setHero("male")}>
+              Male
+            </button>
+            <button type="button" className={hero === "female" ? "active" : ""} data-testid="hero-female-mobile" onClick={() => setHero("female")}>
+              Female
+            </button>
+          </div>
+        </div>
         <div className="hero-actions">
           <button type="button" className="hero-primary" data-testid="start-live-ar" onClick={() => onStart("ar")}>
             Quick AR Match

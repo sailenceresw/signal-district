@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import type { LoadoutState, SkinId, WeaponId } from "../game/types";
+import { attachWeaponParts } from "./attachments";
 import {
   createDrone,
   createOperator,
@@ -200,10 +201,10 @@ export class AssetRegistry {
       fallback.root.userData.real = false;
       return fallback;
     }
-    return this.realWeapon(gltf, weaponId);
+    return this.realWeapon(gltf, weaponId, loadout);
   }
 
-  private realWeapon(gltf: GLTF, weaponId: string): TaggerView {
+  private realWeapon(gltf: GLTF, weaponId: string, loadout?: LoadoutState): TaggerView {
     const root = new THREE.Group();
     root.name = `weapon-${weaponId}`;
     root.userData.forward = "z+";
@@ -230,6 +231,7 @@ export class AssetRegistry {
     );
     flash.position.copy(muzzle.position);
     root.add(muzzle, optic, heatBar, flash);
+    attachWeaponParts(root, box, loadout);
     root.userData.length = length;
     return { root, muzzle, optic, heatBar, flash };
   }

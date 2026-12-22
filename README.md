@@ -25,12 +25,12 @@ npm run preview
 
 ## Controls
 
-- Desktop: WASD move, mouse look, click fire, right mouse ADS, R reload, G smoke, Q EMP, E interact
+- Desktop: WASD move, mouse look, click fire, right mouse ADS, R reload, G smoke, Q Recon, F EMP, E interact
 - Mobile / Pi Browser: virtual stick, drag look, Fire / ADS / Reload / Smoke / EMP
 
 ## Blender assets
 
-Polished v3.2 weapons, props, and Grab3D portraits live in `public/assets/v32/`. Weapon GLBs lazy-load on Gunsmith or equip. See `CREDITS.md` for CC-BY 3.0 attributions.
+Polished v3.3 weapons, props, and Grab3D portraits live in `public/assets/v32/`. Weapon GLBs lazy-load on Gunsmith or equip. See `CREDITS.md` for CC-BY 3.0 attributions.
 
 ## Pi Network
 

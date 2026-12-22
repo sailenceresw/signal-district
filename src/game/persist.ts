@@ -1,4 +1,4 @@
-import { DEFAULT_LOADOUT, WEAPONS, type LoadoutState, type SkinId, type WeaponId } from "./types";
+import { DEFAULT_LOADOUT, WEAPONS, isSidearmWeapon, type LoadoutState, type SkinId, type WeaponId } from "./types";
 
 const KEY = "signal-district-loadout-v2";
 const CALLSIGNS = ["VIPER", "RELAY", "MESA", "PIKE", "ROOK", "HALO", "KITE", "NOVA"];
@@ -31,7 +31,10 @@ export function loadLoadout(): LoadoutState {
       weapon: validWeapon(parsed.weapon, primary),
       primary,
       secondary: validWeapon(parsed.secondary, "spectre"),
-      sidearm: validWeapon(parsed.sidearm, "kobra"),
+      sidearm: (() => {
+        const next = validWeapon(parsed.sidearm, "kobra");
+        return isSidearmWeapon(next) ? next : "kobra";
+      })(),
       callsign,
       attachments: { ...DEFAULT_LOADOUT.attachments, ...parsed.attachments },
       ownedSkins: parsed.ownedSkins?.length ? parsed.ownedSkins : ["field-grey"],

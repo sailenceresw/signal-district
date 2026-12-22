@@ -1,4 +1,4 @@
-import type { PointerEvent } from "react";
+import { useEffect, useState, type PointerEvent } from "react";
 import type { HudSnapshot } from "../game/types";
 import { portraitForSpeaker } from "../world/v32";
 
@@ -21,6 +21,10 @@ interface Props {
   onPractice: (on: boolean) => void;
   onSlot: (slot: "primary" | "secondary" | "sidearm") => void;
   onSidearm: () => void;
+}
+
+function clampBlip(value: number): number {
+  return Math.max(6, Math.min(94, value));
 }
 
 export function Hud({
@@ -47,6 +51,16 @@ export function Hud({
   const speaker = radio.includes(" · ") ? radio.split(" · ")[0] : "RELAY";
   const line = radio.includes(" · ") ? radio.split(" · ").slice(1).join(" · ") : radio;
   const amber = speaker === "HALCYON";
+  const [radioVisible, setRadioVisible] = useState(true);
+  const [rotateHint, setRotateHint] = useState(true);
+
+  useEffect(() => {
+    if (!radio) return;
+    setRadioVisible(true);
+    const timer = window.setTimeout(() => setRadioVisible(false), 4200);
+    return () => window.clearTimeout(timer);
+  }, [radio]);
+
   return (
     <div className="hud" data-testid="hud">
       <div className="hud-top">
@@ -92,6 +106,12 @@ export function Hud({
         ) : null}
       </div>
 
+      {hud.toast ? (
+        <div className="hud-toast frost" data-testid="hud-toast">
+          {hud.toast}
+        </div>
+      ) : null}
+
       {hud.cameraBlocked ? (
         <div className="camera-gate frost" data-testid="camera-gate">
           <h2>Real camera required</h2>
@@ -117,7 +137,7 @@ export function Hud({
         </div>
       ) : null}
 
-      {radio ? (
+      {radio && radioVisible ? (
         <div className={`radio frost ${amber ? "amber" : "cyan"}`} data-testid="radio-log">
           <img className="radio-portrait" src={portraitForSpeaker(speaker)} alt="" />
           <div>
@@ -140,8 +160,8 @@ export function Hud({
             key={`${blip.kind}-${index}`}
             className={`blip ${blip.kind}`}
             style={{
-              left: `${((blip.x + 24) / 48) * 100}%`,
-              top: `${((blip.z + 24) / 48) * 100}%`,
+              left: `${clampBlip(((blip.x + 24) / 48) * 100)}%`,
+              top: `${clampBlip(((blip.z + 24) / 48) * 100)}%`,
             }}
           />
         ))}
@@ -167,6 +187,9 @@ export function Hud({
         <div className="weapon-hud" data-testid="weapon-hud">
           <strong>{hud.weaponName}</strong>
           <span data-testid="fire-mode">{hud.fireMode.toUpperCase()}</span>
+          <span className="pass-badge" data-testid="pass-xp">
+            Pass {hud.passXp} XP
+          </span>
           {hud.reloading ? <span data-testid="reload-ring">RELOAD {Math.round(hud.reloadProgress * 100)}%</span> : null}
           {hud.lowAmmo && !hud.reloading ? <span className="reload-prompt">RELOAD</span> : null}
         </div>
@@ -183,9 +206,13 @@ export function Hud({
         <div className="nodes" data-testid="node-status">
           {hud.encounterName ? <span>{hud.encounterName}</span> : null}
           <span>
-            Pass {hud.passXp} XP · Lv {hud.passLevel}
+            Lv {hud.passLevel}
           </span>
         </div>
+      </div>
+
+      <div className="desktop-recon frost" data-testid="recon-keybind">
+        [Q] Recon
       </div>
 
       {hud.bossHp !== null && hud.bossMax !== null ? (
@@ -208,6 +235,12 @@ export function Hud({
         <div className="victory frost" data-testid="victory-banner">
           Allied control secured
         </div>
+      ) : null}
+
+      {rotateHint ? (
+        <button type="button" className="rotate-hint frost" data-testid="rotate-hint" onClick={() => setRotateHint(false)}>
+          Rotate for best combat
+        </button>
       ) : null}
 
       <div className="touch-layer">

@@ -52,8 +52,21 @@ function boxesOverlap(a, b) {
 
 let cameraView = null;
 
-const browser = await chromium.launch({
-  executablePath: "/usr/local/bin/google-chrome",
+function resolveChromePath() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    typeof chromium.executablePath === "function" ? chromium.executablePath() : "",
+    "/usr/bin/google-chrome",
+    "/usr/local/bin/google-chrome",
+  ];
+  for (const candidate of candidates) {
+    if (candidate && fs.existsSync(candidate)) return candidate;
+  }
+  return undefined;
+}
+
+const chromePath = resolveChromePath();
+const launchOptions = {
   args: [
     "--use-gl=angle",
     "--ignore-gpu-blocklist",
@@ -62,7 +75,10 @@ const browser = await chromium.launch({
     "--disable-renderer-backgrounding",
     "--disable-backgrounding-occluded-windows",
   ],
-});
+};
+if (chromePath) launchOptions.executablePath = chromePath;
+
+const browser = await chromium.launch(launchOptions);
 
 const desktop = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 attach(desktop);
@@ -249,7 +265,7 @@ if (!sniperFrame?.fits) {
 }
 await shot(desktop, "v32_gunsmith_sniper.png");
 await shot(desktop, "v321_gunsmith_sniper.png");
-await desktop.click("[data-testid=loadout-panel] header button", { force: true });
+await desktop.click("[data-testid=loadout-panel] header button:last-child", { force: true });
 
 await desktop.click("[data-testid=open-store]", { timeout: 15000, force: true });
 await desktop.waitForSelector("[data-testid=store-panel]", { timeout: 8000 });
@@ -489,15 +505,16 @@ await hostPage.screenshot({ path: path.join(OUT, "v4_squad_match.png") });
 await host.close();
 await guest.close();
 
-const cameraBrowser = await chromium.launch({
-  executablePath: "/usr/local/bin/google-chrome",
+const cameraLaunch = {
   args: [
     "--use-gl=angle",
     "--ignore-gpu-blocklist",
     "--use-fake-ui-for-media-stream",
     "--use-fake-device-for-media-stream",
   ],
-});
+};
+if (chromePath) cameraLaunch.executablePath = chromePath;
+const cameraBrowser = await chromium.launch(cameraLaunch);
 const cameraPage = await cameraBrowser.newPage({ viewport: { width: 1280, height: 800 } });
 attach(cameraPage);
 await cameraPage.goto(BASE, { waitUntil: "domcontentloaded" });

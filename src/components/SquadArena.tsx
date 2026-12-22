@@ -85,7 +85,9 @@ export function SquadArena({ callsign, client, onClose, onStartMatch, onCallsign
         ) : (
           <>
             <p className="demo-banner" data-testid="squad-transport">
-              {transport}
+              {transport === "LIVE ROOM"
+                ? "LIVE ROOM"
+                : "Local same-browser sync · /api/squads unavailable, using BroadcastChannel"}
             </p>
             <p>{note}</p>
             <label>
@@ -162,7 +164,9 @@ export function SquadArena({ callsign, client, onClose, onStartMatch, onCallsign
               <section data-testid="squad-roster">
                 <p>
                   Room <strong data-testid="room-code">{room.code}</strong> · {room.mode === "ffa" ? "Free-For-All AR" : room.mode === "hold" ? "Co-op Supply Hold" : "Squad Skirmish (3v3)"}
-                <p className="demo-banner">{client.transport === "LIVE ROOM" ? "LIVE ROOM" : "DEMO / LOCAL RELAY · BroadcastChannel"}</p>
+                <p className="demo-banner" data-testid="squad-fallback">
+                  {client.transport === "LIVE ROOM" ? "LIVE ROOM" : "Local same-browser sync · /api/squads fallback"}
+                </p>
                 </p>
                 <button type="button" data-testid="copy-invite" onClick={() => void copyInvite()}>
                   Copy invite link

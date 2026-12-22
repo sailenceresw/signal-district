@@ -113,8 +113,16 @@ interface Particle {
   life: number;
 }
 
-interface SmokeCloud {
+interface SmokePuff {
   mesh: THREE.Mesh;
+  vx: number;
+  vy: number;
+  vz: number;
+}
+
+interface SmokeCloud {
+  group: THREE.Group;
+  puffs: SmokePuff[];
   life: number;
   x: number;
   z: number;
@@ -158,6 +166,7 @@ declare global {
       gunsmithFrame: () => { minX: number; maxX: number; minY: number; maxY: number; fits: boolean } | null;
       stats: () => { softwareGl: boolean; calls: number; triangles: number; shadows: boolean };
       matchInfo: () => { humans: number; remotes: number; cameraLive: boolean; cameraBlocked: boolean; squadLabel: string };
+      debugTagNearestRival: () => HudSnapshot;
     };
   }
 }
@@ -256,6 +265,8 @@ export class SignalEngine {
   gyroOn = false;
   cameraLive = false;
   cameraBlocked = false;
+  toast = "";
+  toastUntil = 0;
   squadLabel = "";
   localTeam: "ally" | "rival" = "ally";
   matchActive = false;
@@ -295,6 +306,7 @@ export class SignalEngine {
     fireCd: number;
   } | null = null;
   private reconDeployed = false;
+  private lastReconXpAt = -999;
   private gunsmithStage: THREE.Group | null = null;
   private clock = new THREE.Clock();
   private raf = 0;
@@ -570,13 +582,32 @@ export class SignalEngine {
     this.audio.smokePop();
     const fx = this.px - Math.sin(this.yaw) * 8;
     const fz = this.pz - Math.cos(this.yaw) * 8;
-    const mesh = new THREE.Mesh(
-      new THREE.SphereGeometry(3.4, 12, 12),
-      new THREE.MeshStandardMaterial({ color: 0xcfc8bc, transparent: true, opacity: 0.55, roughness: 1 }),
-    );
-    mesh.position.set(fx, 1.6, fz);
-    this.scene.add(mesh);
-    this.smokes.push({ mesh, life: 8, x: fx, z: fz });
+    const group = new THREE.Group();
+    group.position.set(fx, 0.4, fz);
+    const puffs: SmokePuff[] = [];
+    for (let i = 0; i < 12; i += 1) {
+      const radius = 0.55 + Math.random() * 0.7;
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(radius, 10, 10),
+        new THREE.MeshStandardMaterial({
+          color: 0xd8d2c6,
+          transparent: true,
+          opacity: 0.22 + Math.random() * 0.12,
+          roughness: 1,
+          depthWrite: false,
+        }),
+      );
+      mesh.position.set((Math.random() - 0.5) * 2.2, 0.5 + Math.random() * 1.1, (Math.random() - 0.5) * 2.2);
+      group.add(mesh);
+      puffs.push({
+        mesh,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: 0.28 + Math.random() * 0.32,
+        vz: (Math.random() - 0.5) * 0.35,
+      });
+    }
+    this.scene.add(group);
+    this.smokes.push({ group, puffs, life: 8, x: fx, z: fz });
     this.smokeFx = true;
     this.pushRadio(`MASON · ${calloutFor("smoke", "")}`);
   }
@@ -828,6 +859,7 @@ export class SignalEngine {
       hitMarker: this.hitMarker > 0,
       lowArmor: this.health + this.shield < 35,
       prompt: this.prompt,
+      toast: this.toastUntil > performance.now() ? this.toast : "",
       founderPass: this.founderPass,
       piUser: this.piUser,
       demoMode: this.demoMode,
@@ -1152,6 +1184,11 @@ export class SignalEngine {
       drone.hp = 24;
     }
     this.pushRadio("NOVA · Recon ping deployed. Survey drone is painting contacts.");
+    if (this.matchTime - this.lastReconXpAt >= 8) {
+      this.grantPassXp(15);
+      this.lastReconXpAt = this.matchTime;
+    }
+    this.showToast("Recon ping · contacts painted");
   }
 
   private spawnNodes(): void {
@@ -1318,20 +1355,44 @@ export class SignalEngine {
   }
 
   async retryCamera(): Promise<void> {
+    this.showToast("Retrying camera…");
+    this.practicePreview = false;
+    this.cameraBlocked = this.mode === "ar";
+    this.cameraStatus = "REQUESTING CAMERA";
+    this.emitHud(true);
     await this.openCamera(this.cameraFacing);
+    if (this.cameraLive) {
+      this.cameraBlocked = false;
+      this.showToast("Camera live");
+    } else {
+      this.cameraBlocked = this.mode === "ar";
+      this.practicePreview = false;
+      this.showToast("Camera still blocked · permission gate reopened");
+    }
     this.emitHud(true);
   }
 
   async toggleCameraFacing(): Promise<void> {
+    if (!this.cameraLive) {
+      this.showToast("Flip cam needs a live camera · tap Retry cam");
+      this.emitHud(true);
+      return;
+    }
     const next = this.cameraFacing === "environment" ? "user" : "environment";
     await this.openCamera(next);
+    this.showToast(next === "user" ? "Front camera" : "Rear camera");
     this.emitHud(true);
   }
 
   recenterGyro(): void {
-    if (!this.gyro.active) return;
+    if (!this.gyro.active) {
+      this.showToast("Gyro unavailable · drag to aim");
+      this.emitHud(true);
+      return;
+    }
     const g = gyroToYawPitch(this.gyro);
     this.gyroZero = { yaw: g.yaw, pitch: g.pitch };
+    this.showToast("Gyro recentered");
     this.emitHud(true);
   }
 
@@ -1380,7 +1441,8 @@ export class SignalEngine {
     if (event.code === "KeyX") this.swapSidearm();
     if (event.code === "KeyR") this.reload();
     if (event.code === "KeyG") this.throwSmoke();
-    if (event.code === "KeyQ") this.throwEmp();
+    if (event.code === "KeyQ") this.deployRecon();
+    if (event.code === "KeyF") this.throwEmp();
     if (event.code === "KeyE") this.interact();
     if (event.code === "Space") {
       event.preventDefault();
@@ -1725,6 +1787,7 @@ export class SignalEngine {
       this.allyScore += 1;
       this.kills += 1;
       noteTag();
+      this.grantPassXp(25);
       this.pushRadio(`MASON · ${fighter.name} tagged out.`);
     }
   }
@@ -1740,6 +1803,8 @@ export class SignalEngine {
       drone.view.root.visible = false;
       drone.hit.visible = false;
       this.allyScore += 1;
+      this.kills += 1;
+      this.grantPassXp(25);
       this.burst(drone.x, drone.y, drone.z, 0x888888, 16);
     }
   }
@@ -2149,12 +2214,18 @@ export class SignalEngine {
     });
     for (const cloud of this.smokes) {
       cloud.life -= dt;
-      cloud.mesh.scale.setScalar(1 + (8 - cloud.life) * 0.04);
-      (cloud.mesh.material as THREE.MeshStandardMaterial).opacity = Math.max(0, cloud.life / 10);
+      const fade = Math.max(0, cloud.life / 8);
+      for (const puff of cloud.puffs) {
+        puff.mesh.position.x += puff.vx * dt;
+        puff.mesh.position.y += puff.vy * dt;
+        puff.mesh.position.z += puff.vz * dt;
+        puff.mesh.scale.setScalar(1 + (8 - cloud.life) * 0.08);
+        (puff.mesh.material as THREE.MeshStandardMaterial).opacity = 0.28 * fade;
+      }
     }
     this.smokes = this.smokes.filter((cloud) => {
       if (cloud.life > 0) return true;
-      this.scene.remove(cloud.mesh);
+      this.scene.remove(cloud.group);
       return false;
     });
   }
@@ -2213,6 +2284,35 @@ export class SignalEngine {
     }
   }
 
+  private gunsmithSafeNdc(): { left: number; right: number; bottom: number; top: number; cx: number; cy: number } {
+    const width = Math.max(1, window.innerWidth);
+    const height = Math.max(1, window.innerHeight);
+    const panel = document.querySelector<HTMLElement>("[data-testid=gunsmith-sheet]");
+    const collapsed = Boolean(document.querySelector("[data-testid=loadout-panel].collapsed"));
+    const portrait = height > width;
+    let leftPx = width * 0.04;
+    let rightPx = width * 0.58;
+    let topPx = height * 0.06;
+    let bottomPx = height * 0.94;
+    if (panel && !collapsed) {
+      const rect = panel.getBoundingClientRect();
+      if (portrait) {
+        rightPx = width * 0.96;
+        bottomPx = Math.min(height * 0.54, Math.max(height * 0.42, rect.top - 8));
+      } else {
+        rightPx = Math.min(width * 0.58, Math.max(width * 0.42, rect.left - 8));
+      }
+    } else if (portrait) {
+      rightPx = width * 0.96;
+      bottomPx = height * 0.88;
+    }
+    const left = (leftPx / width) * 2 - 1;
+    const right = (rightPx / width) * 2 - 1;
+    const top = 1 - (topPx / height) * 2;
+    const bottom = 1 - (bottomPx / height) * 2;
+    return { left, right, bottom, top, cx: (left + right) / 2, cy: (bottom + top) / 2 };
+  }
+
   private frameGunsmith(): void {
     if (!this.gunsmithTagger) return;
     const root = this.gunsmithTagger.root;
@@ -2229,14 +2329,13 @@ export class SignalEngine {
     this.camera.far = 80;
     this.camera.up.set(0, 1, 0);
 
-    const open = 0.6;
-    const padX = 0.045;
-    const padY = 0.1;
-    const ndcLeft = -1 + padX * 2;
-    const ndcRight = open * 2 - 1 - padX * 2;
-    const ndcBottom = -1 + padY * 2;
-    const ndcTop = 1 - padY * 2;
-    const ndcCenterX = (ndcLeft + ndcRight) / 2;
+    const safe = this.gunsmithSafeNdc();
+    const ndcLeft = safe.left;
+    const ndcRight = safe.right;
+    const ndcBottom = safe.bottom;
+    const ndcTop = safe.top;
+    const ndcCenterX = safe.cx;
+    const ndcCenterY = safe.cy;
     const corners = [
       new THREE.Vector3(box.min.x, box.min.y, box.min.z),
       new THREE.Vector3(box.min.x, box.min.y, box.max.z),
@@ -2260,8 +2359,11 @@ export class SignalEngine {
       const vFov = THREE.MathUtils.degToRad(this.camera.fov);
       const hFov = 2 * Math.atan(Math.tan(vFov / 2) * this.camera.aspect);
       const shift = -ndcCenterX * dist * Math.tan(hFov / 2);
+      const shiftY = -ndcCenterY * dist * Math.tan(vFov / 2);
+      const up = this.camera.up.clone().normalize();
       this.camera.position.addScaledVector(right, shift);
-      this.camera.lookAt(center.clone().addScaledVector(right, shift));
+      this.camera.position.addScaledVector(up, shiftY);
+      this.camera.lookAt(center.clone().addScaledVector(right, shift).addScaledVector(up, shiftY));
       this.camera.updateMatrixWorld(true);
       let minX = Infinity;
       let maxX = -Infinity;
@@ -2304,26 +2406,44 @@ export class SignalEngine {
   }
 
   private updateVictory(dt: number): void {
-    if (this.mode !== "ar" || this.victory) return;
-    const rivalsLeft = this.fighters.filter((f) => f.team === "rival" && !f.tagged).length;
-    const dronesLeft = this.drones.filter((d) => d.alive).length;
-    const bossLeft = Boolean(this.warden?.alive);
-    if (rivalsLeft + dronesLeft + (bossLeft ? 1 : 0) > 0) return;
+    if (this.victory) return;
+    if (this.mode === "ar") {
+      const rivalsLeft = this.fighters.filter((f) => f.team === "rival" && !f.tagged).length;
+      const dronesLeft = this.drones.filter((d) => d.alive).length;
+      const bossLeft = Boolean(this.warden?.alive);
+      if (rivalsLeft + dronesLeft + (bossLeft ? 1 : 0) > 0) return;
+    } else if (this.mode === "skirmish" || this.mode === "campaign") {
+      const owned = this.nodes.filter((n) => n.view.root.visible && n.state.owner === "ally").length;
+      const total = this.nodes.filter((n) => n.view.root.visible).length;
+      if (total === 0 || owned < total) return;
+    } else {
+      return;
+    }
     this.victoryTimer += dt;
     if (this.victoryTimer < 0.6) return;
     this.victory = true;
     if (this.encounter) {
       markEncounterAllied(this.encounter.id);
       const xp = this.encounter.kind === "boss" ? 220 : this.encounter.kind === "supply" ? 40 : 100;
-      this.passXp = addPassXp(xp).xp;
+      this.grantPassXp(xp);
     } else {
-      this.passXp = addPassXp(80).xp;
+      this.grantPassXp(80);
     }
     this.audio.nodeChime();
     advanceChapter();
     const victory = beatLine("victory", this.storyChapter);
     this.pushRadio(`${victory.speaker} · ${victory.line}`);
     this.prompt = "Victory — return to the open-world map";
+  }
+
+  private grantPassXp(amount: number): void {
+    this.passXp = addPassXp(amount).xp;
+    this.emitHud(true);
+  }
+
+  private showToast(message: string): void {
+    this.toast = message;
+    this.toastUntil = performance.now() + 2400;
   }
 
   private emitHud(force = false): void {
@@ -2377,8 +2497,9 @@ export class SignalEngine {
           minY = Math.min(minY, projected.y);
           maxY = Math.max(maxY, projected.y);
         }
-        const fits = minX >= -0.96 && maxX <= 0.18 && minY >= -0.92 && maxY <= 0.92;
-        return { minX, maxX, minY, maxY, fits };
+        const safe = this.gunsmithSafeNdc();
+        const fits = minX >= safe.left - 0.02 && maxX <= safe.right + 0.02 && minY >= safe.bottom - 0.02 && maxY <= safe.top + 0.02;
+        return { minX, maxX, minY, maxY, fits, safe };
       },
       operators: () => {
         const root = this.showcase?.operator.root;
@@ -2418,6 +2539,11 @@ export class SignalEngine {
         cameraBlocked: this.cameraBlocked,
         squadLabel: this.squadLabel,
       }),
+      debugTagNearestRival: () => {
+        const rival = this.fighters.find((fighter) => fighter.team === "rival" && !fighter.tagged);
+        if (rival) this.damageFighter(rival, 999);
+        return this.snapshot();
+      },
     };
   }
 }
